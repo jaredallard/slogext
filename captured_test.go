@@ -43,16 +43,20 @@ func TestDisplaysFormattedLogsTTY(t *testing.T) {
 	time.Sleep(200 * time.Millisecond)
 	tty.Close()
 
-	assert.Equal(t, strings.TrimSpace(ansi.Strip(buf.String())), "INFO hello world")
+	assert.Equal(t, strings.TrimSpace(ansi.Strip(buf.String())), "INFO  hello world")
 }
 
 func TestCanForceColoredLogs(t *testing.T) {
 	synctest.Test(t, func(t *testing.T) {
 		t.Setenv("CLICOLOR_FORCE", "1")
 
+		// The color depends on what the terminal supports.
+		t.Setenv("TERM", "xterm-256color")
+		t.Setenv("COLORTERM", "")
+
 		log, buf := slogext.NewCapturedLogger()
 		log.Info("hello world")
 
-		assert.Equal(t, buf.String(), "\x1b[1;38;5;86mINFO\x1b[m hello world\n")
+		assert.Equal(t, buf.String(), "\x1b[1;38;5;86mINFO\x1b[m  hello world\n")
 	})
 }
