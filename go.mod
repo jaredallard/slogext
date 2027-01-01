@@ -6,7 +6,7 @@ require (
 	charm.land/log/v2 v2.0.1
 	github.com/charmbracelet/x/ansi v0.12.4
 	github.com/charmbracelet/x/term v0.2.2
-	github.com/creack/pty v1.1.24
+	github.com/creack/pty v1.1.25
 	github.com/muesli/termenv v0.16.0
 	gotest.tools/v3 v3.5.2
 )
