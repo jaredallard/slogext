@@ -4,8 +4,8 @@ lockfile_version = 5
 
 [[tools.dprint]]
 version = "0.67.2"
-backend = "github:dprint/dprint"
-specifiers = ["latest"]
+backend = "aqua:dprint/dprint"
+specifiers = ["0.67.2"]
 
 [tools.dprint."platforms.linux-arm64"]
 checksum = "sha256:8044ecff93d4e2f1f4c1bc54eef59d2b2a6dbf04d2f7a1c363b7bc13726eaee6"
@@ -179,7 +179,7 @@ provenance = "github-attestations"
 [[tools.goreleaser]]
 version = "2.20.7"
 backend = "aqua:goreleaser/goreleaser"
-specifiers = ["latest"]
+specifiers = ["2.20.7"]
 
 [tools.goreleaser."platforms.linux-arm64"]
 checksum = "sha256:afd3adc9721a82a754d79bb0f5e9c985dd763e76b08fa055fcca4e3630585672"

@@ -1,11 +1,8 @@
-[tool_alias]
-dprint = "github:dprint/dprint"
-
 [tools]
-dprint = "latest"
+dprint = "0.67.2"
 golang = "1.27.5"
 golangci-lint = "2.16.0"
-goreleaser = "latest"
+goreleaser = "2.20.7"
 gotestsum = "1.13.0"
 shfmt = "latest"
 svu = "3.4.4"
@@ -21,7 +18,7 @@ run = "go build -trimpath -o ./bin/ -v ./cmd/..."
 [tasks.changelog]
 description = "Generate a changelog for the current version"
 outputs = ["CHANGELOG.md"]
-run = ["git-cliff --config .cliff.toml --output CHANGELOG.md"]
+run = ["./.github/scripts/changelog.sh"]
 
 [tasks.fmt]
 alias = "format"
@@ -31,11 +28,19 @@ run = [
 	"golangci-lint fmt",
 	"shfmt -w .",
 	"dprint fmt '**/*.{json,yaml,yml,md,jsonschema.json}'",
+	## <<Stencil::Block(additionalFormatters)>>
+
+	## <</Stencil::Block>>
 ]
 
 [tasks.lint]
 description = "Run linters"
-run = "golangci-lint run"
+run = [
+	"golangci-lint run",
+	## <<Stencil::Block(additionalLinters)>>
+
+	## <</Stencil::Block>>
+]
 
 [tasks.next-version]
 description = """Get the version number that would be released if a release was ran right now.

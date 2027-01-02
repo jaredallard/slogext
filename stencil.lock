@@ -1,79 +1,104 @@
-version: 2.18.2
+version: 3.1.0
 modules:
-    - name: github.com/rgst-io/stencil-golang
-      url: https://github.com/rgst-io/stencil-golang
-      version:
-        commit: 2ea0f15766bfeceed18fe73eb90566bc0e536974
-        tag: v3.0.1
     - name: go.rgst.io/rgst-io/stencil-golang
       url: https://git.rgst.io/rgst-io/stencil-golang
       version:
-        commit: 4f188b3ed16fde669fa6b46ebec6e7eacadf5555
-        tag: v4.4.1
+        commit: 44bdf52a784f7ced49777e6b0d2cd4e11677e40a
+        tag: v4.7.2
 files:
     - name: .cliff.toml
       template: .cliff.toml.tpl
       module: go.rgst.io/rgst-io/stencil-golang
+      status: managed
     - name: .dprint.json
       template: .dprint.json.tpl
       module: go.rgst.io/rgst-io/stencil-golang
+      status: managed
     - name: .editorconfig
       template: .editorconfig
       module: go.rgst.io/rgst-io/stencil-golang
+      status: managed
     - name: .gitattributes
       template: .gitattributes.tpl
       module: go.rgst.io/rgst-io/stencil-golang
+      status: managed
+    - name: .github/scripts/changelog.sh
+      template: .github/scripts/changelog.sh
+      module: go.rgst.io/rgst-io/stencil-golang
+      status: managed
     - name: .github/scripts/get-next-version.sh
       template: .github/scripts/get-next-version.sh
       module: go.rgst.io/rgst-io/stencil-golang
+      status: managed
+    - name: .github/scripts/link-release-assets.sh
+      template: .github/scripts/link-release-assets.sh.tpl
+      module: go.rgst.io/rgst-io/stencil-golang
+      status: unmanaged
+      status_reason: forgejo_release_asset_link_url is not set
     - name: .github/settings.yml
       template: .github/settings.yml.tpl
-      module: github.com/rgst-io/stencil-golang
+      module: go.rgst.io/rgst-io/stencil-golang
+      status: unmanaged
+      status_reason: Not using Github
     - name: .github/workflows/release.yaml
       template: .github/workflows/release.yaml.tpl
       module: go.rgst.io/rgst-io/stencil-golang
+      status: managed
     - name: .github/workflows/tests.yaml
       template: .github/workflows/tests.yaml.tpl
       module: go.rgst.io/rgst-io/stencil-golang
+      status: managed
     - name: .gitignore
       template: .gitignore.tpl
       module: go.rgst.io/rgst-io/stencil-golang
+      status: managed
     - name: .golangci.yml
       template: .golangci.yml.tpl
       module: go.rgst.io/rgst-io/stencil-golang
+      status: managed
     - name: .goreleaser.yaml
       template: .goreleaser.yaml.tpl
       module: go.rgst.io/rgst-io/stencil-golang
+      status: managed
     - name: .mise.toml
       template: .mise.toml.tpl
       module: go.rgst.io/rgst-io/stencil-golang
+      status: managed
     - name: .mise/tasks/changelog-release
       template: .mise/tasks/changelog-release
       module: go.rgst.io/rgst-io/stencil-golang
+      status: managed
     - name: .vscode/common.code-snippets
       template: .vscode/common.code-snippets.tpl
       module: go.rgst.io/rgst-io/stencil-golang
+      status: managed
     - name: .vscode/extensions.json
       template: .vscode/extensions.json
       module: go.rgst.io/rgst-io/stencil-golang
+      status: managed
     - name: .vscode/settings.json
       template: .vscode/settings.json
       module: go.rgst.io/rgst-io/stencil-golang
+      status: managed
     - name: CONTRIBUTING.md
       template: CONTRIBUTING.md.tpl
       module: go.rgst.io/rgst-io/stencil-golang
+      status: managed
     - name: LICENSE
       template: LICENSE.tpl
       module: go.rgst.io/rgst-io/stencil-golang
-    - name: cmd/slogext/slogext.go
+      status: managed
+    - name: cmd/$name/name.go
       template: cmd/$name/name.go.tpl
-      module: github.com/rgst-io/stencil-golang
-    - name: cmd/stencil/stencil.go
-      template: cmd/$name/name.go.tpl
-      module: github.com/rgst-io/stencil-golang
+      module: go.rgst.io/rgst-io/stencil-golang
+      status: unmanaged
+      status_reason: Generates command files
     - name: go.mod
       template: go.mod.tpl
-      module: github.com/rgst-io/stencil-golang
+      module: go.rgst.io/rgst-io/stencil-golang
+      status: unmanaged
+      status_reason: Template called file.Static and output already existed
     - name: renovate.json
       template: renovate.json.tpl
       module: go.rgst.io/rgst-io/stencil-golang
+      status: managed
