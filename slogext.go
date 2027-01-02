@@ -101,32 +101,57 @@ func NewWithWriter(w io.Writer) Logger {
 // do not work since it is not a slog native concept.
 func NewWithHandler(h slog.Handler) Logger {
 	// TODO(jaredallard): Consider exposing a leveler function.
-	return &logger{slog.New(h), charmlog.New(io.Discard)}
+	return &logger{slog.New(h), nil}
 }
 
 // logger is a simple wrapper around the slog.Logger interface. Use
 // [Logger] when passing around loggers in the stencil codebase.
 type logger struct {
 	*slog.Logger
-	handler *charmlog.Logger
+
+	// leveler is the handler of the embedded logger when its level can be
+	// changed by SetLevel, otherwise nil.
+	leveler *charmlog.Logger
+}
+
+// derive returns a new logger using the provided [slog.Logger], which
+// must have been derived from l's.
+func (l *logger) derive(sl *slog.Logger) *logger {
+	if l.leveler == nil {
+		return &logger{sl, nil}
+	}
+
+	// charmlog handlers always derive other charmlog handlers, each with
+	// their own level.
+	leveler, _ := sl.Handler().(*charmlog.Logger) //nolint:errcheck // Why: See above.
+	return &logger{sl, leveler}
 }
 
 // With wraps the slog.With method to return a new logger with the
 // provided arguments while satisfying the Logger interface.
 func (l *logger) With(args ...any) Logger {
-	return &logger{l.Logger.With(args...), l.handler}
+	if len(args) == 0 {
+		// slog returns the same logger when there are no arguments, which
+		// would cause the level to be shared with the returned logger.
+		return l.derive(slog.New(l.Handler().WithAttrs(nil)))
+	}
+	return l.derive(l.Logger.With(args...))
 }
 
 // WithError wraps the slog.With method using a consistent key for
 // errors, "error".
 func (l *logger) WithError(err error) Logger {
-	return &logger{l.Logger.With("error", err), l.handler}
+	return l.derive(l.Logger.With("error", err))
 }
 
 // SetLevel updates the level of the current logger to the provided
-// level.
+// level. Only this logger, and loggers later derived from it, are
+// affected. This does nothing for loggers from [NewWithHandler].
 func (l *logger) SetLevel(level Level) {
-	l.handler.SetLevel(level)
+	if l.leveler == nil {
+		return
+	}
+	l.leveler.SetLevel(level)
 }
 
 // Infof wraps Info with a formatted message.
@@ -152,5 +177,5 @@ func (l *logger) Warnf(format string, args ...any) {
 // GetHandler returns the [slog.Handler] used by this logger, for
 // interoperability purposes.
 func (l *logger) GetHandler() slog.Handler {
-	return l.handler
+	return l.Handler()
 }
